@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VASHEEESH - Monthly Wager Competition</title>
+    <link rel="icon" href="https://stake.com/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0e0e10; color: #ffffff; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .social-sidebar { position: fixed; left: 25px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 20px; z-index: 1000; }
+        .social-icon { font-size: 24px; font-weight: bold; color: #ffffff; transition: 0.3s; text-decoration: none; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: #18181b; border: 1px solid #2f2f35; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .social-icon.kick { color: #53fc18; }
+        .social-icon.kick:hover { color: #53fc18; border-color: #53fc18; transform: scale(1.15); box-shadow: 0 0 20px rgba(83, 252, 24, 0.8); }
+        .social-icon.twitter { color: #ffffff; }
+        .social-icon.twitter:hover { color: #ffffff; border-color: #ffffff; transform: scale(1.15); box-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+        .social-icon.instagram { color: #e1306c; }
+        .social-icon.instagram:hover { color: #e1306c; border-color: #e1306c; transform: scale(1.15); box-shadow: 0 0 20px rgba(225, 48, 108, 0.8); }
+        .register-sidebar { position: fixed; right: 25px; top: 50%; transform: translateY(-50%); z-index: 1000; }
+        .reg-btn { background: linear-gradient(135deg, #00e701 0%, #00bc01 100%); color: #0f212e; padding: 15px 25px; border-radius: 12px; text-decoration: none; font-weight: 900; font-size: 15px; text-transform: uppercase; transition: 0.3s; display: block; text-align: center; box-shadow: 0 4px 20px rgba(0, 231, 1, 0.4); border: 1px solid #53fc18; letter-spacing: 1px; }
+        .reg-btn:hover { background: linear-gradient(135deg, #53fc18 0%, #00e701 100%); transform: scale(1.1); box-shadow: 0 0 25px rgba(83, 252, 24, 0.8); }
+        .header-container { text-align: center; margin-bottom: 20px; }
+        h1 { color: #00f593; font-size: 32px; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        .subtitle { color: #a9a9b3; font-size: 14px; margin-top: 5px; margin-bottom: 15px; }
+        .platform-title { font-size: 32px; font-weight: bold; font-style: italic; color: #ffffff; margin-bottom: 5px; background: linear-gradient(90deg, #00f593, #00d2ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .prize-pool { font-size: 18px; color: #ffd700; font-weight: bold; margin-bottom: 10px; }
+        .month-title { font-size: 16px; color: #00f593; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .countdown { font-size: 18px; color: #a9a9b3; margin-bottom: 25px; font-family: monospace; background: #18181b; padding: 10px 20px; border-radius: 8px; border: 1px solid #2f2f35; display: inline-block; }
+        .countdown span { color: #00f593; font-weight: bold; }
+        .main-card { width: 100%; max-width: 700px; background: #18181b; border-radius: 12px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); }
+        .top-three { display: flex; justify-content: center; align-items: flex-end; gap: 15px; margin-bottom: 30px; padding-top: 20px; }
+        .podium-slot { background: #1f1f23; border-radius: 10px; padding: 15px; text-align: center; width: 30%; box-shadow: 0 4px 10px rgba(0,0,0,0.3); position: relative; }
+        .podium-slot.first { border: 2px solid #ffd700; transform: translateY(-10px); }
+        .podium-slot.second { border: 2px solid #c0c0c0; }
+        .podium-slot.third { border: 2px solid #cd7f32; }
+        .rank-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+        .first .rank-badge { background: #ffd700; color: #000; }
+        .second .rank-badge { background: #c0c0c0; color: #000; }
+        .third .rank-badge { background: #cd7f32; color: #fff; }
+        .player-name { font-weight: bold; font-size: 15px; margin: 10px 0 5px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .player-wager { color: #00f593; font-size: 14px; font-weight: bold; }
+        .player-prize { color: #ffd700; font-size: 13px; margin-top: 4px; }
+        .search-box { margin-bottom: 20px; }
+        .search-box input { width: 100%; padding: 12px 15px; background: #121214; border: 1px solid #2f2f35; border-radius: 8px; color: white; font-size: 15px; outline: none; box-sizing: border-box; }
+        .list-container { display: flex; flex-direction: column; gap: 8px; }
+        .list-row { display: flex; justify-content: space-between; align-items: center; background: #121214; padding: 12px 15px; border-radius: 8px; border: 1px solid #2f2f35; }
+        .list-row .r-rank { font-weight: bold; color: #a9a9b3; width: 40px; }
+        .list-row .r-name { flex-grow: 1; text-align: left; padding-left: 10px; font-weight: 500; }
+        .list-row .r-wager { font-weight: bold; color: #00f593; text-align: right; }
+        .list-row .r-prize { color: #ffd700; font-size: 13px; margin-left: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="social-sidebar">
+        <a href="https://kick.com/vasheeesh" class="social-icon kick" target="_blank" title="Kick">K</a>
+        <a href="https://x.com/vasheeesh" class="social-icon twitter" target="_blank" title="X (Twitter)">𝕏</a>
+        <a href="https://www.instagram.com/vasheeesh/" class="social-icon instagram" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+    <div class="register-sidebar">
+        <a href="https://stake.com/?c=vasheeesh&offer=vasheeesh" class="reg-btn" target="_blank">REGISTER</a>
+    </div>
+    <div class="header-container">
+        <h1>VASHEEESH</h1>
+        <div class="subtitle">MONTHLY WAGER COMPETITION</div>
+        <div class="platform-title">Stake</div>
+        <div class="prize-pool">💎 🔥 $1,000 Total Prize Pool 🔥💎</div>
+        <div class="month-title" id="monthTitle">Loading...</div>
+        <div class="countdown" id="countdownTimer">Loading...</div>
+    </div>
+    <div class="main-card">
+        <div class="top-three" id="topThreeContainer"></div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search player..." onkeyup="filterLeaderboard()">
+        </div>
+        <div class="list-container" id="listContainer"></div>
+    </div>
+    <script>
+        // الرابط المباشر الجديد الخاص بملفك LD VASH
+        const sheetURL = "https://docs.google.com/spreadsheets/d/15ztiuvdZSnQssAxxKpW4yIYY1fmvCQlXzmiXVN_oRD4/gviz/tq?tqx=out:csv";
+        let allData = [];
+        function getPrizeForRank(rank) {
+            switch(rank) {
+                case 1: return "$ 500.00"; case 2: return "$ 250.00"; case 3: return "$ 125.00";
+                case 4: return "$ 50.00"; case 5: return "$ 25.00"; case 6: return "$ 10.00";
+                case 7: return "$ 5.00"; case 8: return "$ 5.00"; case 9: return "$ 2.00"; case 10: return "$ 2.00";
+                default: return "$ 0.00";
+            }
+        }
+        function updateCountdown() {
+            const now = new Date();
+            const options = { month: 'long', year: 'numeric' };
+            document.getElementById('monthTitle').innerText = `⏳ COMPETITION ENDS IN ${now.toLocaleDateString('en-US', options).toUpperCase()} ⏳`;
+            const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+            const diff = endOfMonth - now;
+            if (diff <= 0) { document.getElementById('countdownTimer').innerText = "Competition Ended"; return; }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('countdownTimer').innerHTML = `<span>${days}</span> DAYS : <span>${hours}</span> HOURS : <span>${minutes}</span> MINS : <span>${seconds}</span> SEC`;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        function parseCSVLine(text) {
+            let result = [], entry = "", inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                if (char === '"') inQuotes = !inQuotes;
+                else if (char === ',' && !inQuotes) { result.push(entry.trim()); entry = ""; }
+                else entry += char;
+            }
+            result.push(entry.trim()); return result;
+        }
+        async function loadLeaderboard() {
+            try {
+                const response = await fetch(sheetURL + "&t=" + new Date().getTime());
+                const data = await response.text();
+                const lines = data.split('\n');
+                if (lines.length < 2) return;
+                const headers = parseCSVLine(lines[0]).map(h => h.replace(/^"|"$/g, '').toLowerCase().trim());
+                let userIdx = headers.indexOf('user_name');
+                let wagerIdx = headers.indexOf('wagered');
+                if (userIdx === -1) userIdx = 0; if (wagerIdx === -1) wagerIdx = 1;
+                let rawDataMap = {};
+                for (let i = 1; i < lines.length; i++) {
+                    let lineStr = lines[i].trim();
+                    if(!lineStr) continue;
+                    let cols = parseCSVLine(lineStr);
+                    if (cols.length > Math.max(userIdx, wagerIdx)) {
+                        let name = cols[userIdx].replace(/^"|"$/g, '').trim();
+                        let cleanWager = cols[wagerIdx].replace(/^"|"$/g, '').replace(/[$€£,]/g, '').trim();
+                        let wageredNum = parseFloat(cleanWager) || 0;
+                        if (name && name.toLowerCase() !== 'user_name') {
+                            rawDataMap[name] = (rawDataMap[name] || 0) + wageredNum;
+                        }
+                    }
+                }
+                allData = Object.keys(rawDataMap).map(name => ({ name, wageredNum: rawDataMap[name] }));
+                allData.sort((a, b) => b.wageredNum - a.wageredNum);
+                filterLeaderboard();
+            } catch (error) { console.error("Error:", error); }
+        }
+        function displayLeaderboard(dataToDisplay) {
+            const topThreeEl = document.getElementById('topThreeContainer');
+            const listEl = document.getElementById('listContainer');
+            topThreeEl.innerHTML = ''; listEl.innerHTML = '';
+            [1, 0, 2].forEach(idx => {
+                if (allData[idx]) {
+                    const p = allData[idx], rank = idx + 1, rankClass = idx === 0 ? 'first' : (idx === 1 ? 'second' : 'third'), crown = idx === 0 ? '👑' : '💎';
+                    topThreeEl.innerHTML += `<div class="podium-slot ${rankClass}"><div class="rank-badge">#${rank}</div><div style="font-size: 20px; margin-top: 5px;">${crown}</div><div class="player-name">${p.name}</div><div class="player-wager">$ ${p.wageredNum.toLocaleString(undefined, {minimumFractionDigits: 2})}</div><div class="player-prize">${getPrizeForRank(rank)}</div></div>`;
+                }
+            });
+            dataToDisplay.forEach((p) => {
+                const actualRank = allData.findIndex(item => item.name === p.name) + 1;
+                if(actualRank > 3) {
+                    listEl.innerHTML += `<div class="list-row"><span class="r-rank">#${actualRank}</span><span class="r-name">${p.name}</span><span class="r-wager">$ ${p.wageredNum.toLocaleString(undefined, {minimumFractionDigits: 2})} WAGERED</span><span class="r-prize">${getPrizeForRank(actualRank)}</span></div>`;
+                }
+            });
+        }
+        function filterLeaderboard() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const filtered = allData.filter(item => item.name.toLowerCase().includes(query));
+            displayLeaderboard(filtered);
+        }
+        loadLeaderboard();
+        setInterval(loadLeaderboard, 30000);
+    </script>
+</body>
+</html>
